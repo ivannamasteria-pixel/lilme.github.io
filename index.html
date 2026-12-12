@@ -126,14 +126,6 @@ body { font-family:'Inter',sans-serif; background:var(--bg); color:var(--text); 
     .btn-row { flex-direction:column; }
   }
 
-  /* MUSIC PLAYER */
-  .lilme-player { position:fixed; right:20px; bottom:20px; z-index:9999; display:flex; align-items:center; gap:10px; padding:8px 12px 8px 8px; border-radius:999px; background:rgba(255,253,252,.94); box-shadow:0 4px 18px rgba(74,56,51,.18); border:1px solid rgba(201,146,146,.35); }
-  #lilmeMusicBtn { width:46px; height:46px; flex:0 0 46px; border:0; border-radius:50%; background:var(--accent-dark); color:#fff; font-size:21px; cursor:pointer; }
-  .lilme-volume { font-size:11px; color:var(--muted); }
-  .lilme-volume-range { width:76px; accent-color:var(--accent-dark); cursor:pointer; }
-  @media(max-width:480px) { .lilme-player { right:12px; bottom:12px; gap:7px; } .lilme-volume-range { width:60px; } }
-
-
   /* YANDEX REVIEWS FORM */
   .lime-yandex-form-wrap { max-width:760px; margin:34px auto 0; padding:32px; background:var(--white); border:1px solid rgba(201,146,146,.22); border-radius:24px; }
   .lime-yandex-form-wrap h3 { font-family:'Playfair Display',serif; font-size:25px; font-weight:500; text-align:center; margin-bottom:8px; }
@@ -306,48 +298,7 @@ body { font-family:'Inter',sans-serif; background:var(--bg); color:var(--text); 
   </div>
 </footer>
 
-<!-- Авторская музыка LiMe -->
-<div class="lilme-player" aria-label="Музыка студии">
-  <button id="lilmeMusicBtn" type="button" aria-label="Включить музыку" aria-pressed="false">♪</button>
-  <label class="lilme-volume" for="lilmeMusicVolume">Громкость</label>
-  <input id="lilmeMusicVolume" class="lilme-volume-range" type="range" min="0" max="1" step="0.05" value="0.35" aria-label="Громкость музыки">
-</div>
-<audio id="lilmeMusic" src="music.mp3.mp3" loop preload="none"></audio>
-<script>
-(function () {
-  var btn = document.getElementById('lilmeMusicBtn');
-  var audio = document.getElementById('lilmeMusic');
-  var volume = document.getElementById('lilmeMusicVolume');
-  if (!btn || !audio || !volume) return;
-  audio.volume = Number(volume.value);
-  volume.addEventListener('input', function () {
-    audio.volume = Number(volume.value);
-  });
-  btn.addEventListener('click', async function () {
-    if (!audio.paused) {
-      audio.pause();
-      btn.textContent = '♪';
-      btn.setAttribute('aria-label', 'Включить музыку');
-      btn.setAttribute('aria-pressed', 'false');
-      return;
-    }
-    try {
-      await audio.play();
-      btn.textContent = 'Ⅱ';
-      btn.setAttribute('aria-label', 'Остановить музыку');
-      btn.setAttribute('aria-pressed', 'true');
-    } catch (error) {
-      btn.textContent = '♪';
-      btn.setAttribute('aria-label', 'Не удалось воспроизвести музыку');
-      btn.setAttribute('aria-pressed', 'false');
-    }
-  });
-  audio.addEventListener('ended', function () {
-    btn.textContent = '♪';
-    btn.setAttribute('aria-pressed', 'false');
-  });
-})();
-</script>
+
 
 </body>
 </html>
